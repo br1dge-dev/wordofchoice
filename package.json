@@ -34,9 +34,6 @@
     "art-experiment"
   ],
   "overrides": {
-    "@ethersproject/providers": {
-      "ws": "8.23.1"
-    },
     "solc": {
       "tmp": "0.2.7"
     },
@@ -48,6 +45,7 @@
     },
     "mocha": {
       "serialize-javascript": "7.1.6"
-    }
+    },
+    "ws@8": "^8.23.4"
   }
 }
