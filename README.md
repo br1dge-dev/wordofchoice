@@ -6,15 +6,9 @@ An art, social, and onchain experiment where users can mint their own expression
 
 ```
 wordofchoice/
-├── frontend/                 # Frontend Application
-│   ├── src/                 # Source Code
-│   │   ├── components/      # React Components
-│   │   ├── hooks/          # Custom React Hooks
-│   │   ├── utils/          # Utility Functions
-│   │   ├── styles/         # CSS/SCSS Files
-│   │   └── assets/         # Images, Icons etc.
-│   ├── public/             # Static Files
-│   └── package.json        # Frontend Dependencies
+├── frontend/               # Static HTML, JavaScript, styles and assets
+├── package.json            # npm workspace and build-tool overrides
+├── package-lock.json       # Single lockfile for the workspace
 │
 ├── contracts/              # Smart Contracts
 │   ├── src/               # Solidity Source Code
@@ -29,23 +23,17 @@ wordofchoice/
 
 ## Development
 
-### Frontend
+Use Node 24 and run the following from the repository root. The static
+frontend has no npm install step. The contracts workspace shares the root
+lockfile. npm 12 recognizes the scoped overrides when checking the dependency
+tree with `npm ls --all`.
+
 ```bash
-cd frontend
-npm install
-npm run dev
+npm ci
+npm run contracts:compile
+npm run contracts:test
 ```
 
-### Smart Contracts
-```bash
-cd contracts
-npm install
-npx hardhat compile
-npx hardhat test
-```
-
-## Technologies
-
-- Frontend: React, Web3.js/Ethers.js
-- Smart Contracts: Solidity, Hardhat
-- Blockchain: BASE Chain 
+Local tests use the in-memory Hardhat network. They need no wallet or RPC
+credentials. The OpenZeppelin version is pinned to keep Solidity builds
+reproducible across dependency refreshes.
