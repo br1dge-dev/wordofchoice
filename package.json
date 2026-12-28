@@ -37,20 +37,18 @@
     "solc": {
       "tmp": "0.2.7"
     },
-    "ethjs-unit": {
-      "bn.js": "4.12.5"
-    },
-    "number-to-bn": {
-      "bn.js": "4.12.5"
-    },
     "mocha": {
       "serialize-javascript": "7.1.6",
       "glob@10": "^14.0.9",
-      "minimatch@9": "^11.0.8"
+      "minimatch@9": "^11.0.8",
+      "diff@7": "^8.0.3"
     },
     "ws@8": "^8.23.4",
     "@sentry/node": {
       "cookie": "^0.7.2"
+    },
+    "@ethersproject/abi@5.8.0": {
+      "@ethersproject/hash": "npm:ethers@6.18.0"
     }
   }
 }
