@@ -16,13 +16,13 @@
   "scripts": {
     "frontend:dev": "cd frontend && npm run dev",
     "frontend:build": "cd frontend && npm run build",
-    "contracts:install": "cd contracts && npm install",
+    "contracts:install": "npm ci",
     "contracts:compile": "cd contracts && npm run compile",
     "contracts:test": "cd contracts && npm run test",
     "contracts:deploy:base": "cd contracts && npm run deploy:base",
     "contracts:deploy:sepolia": "cd contracts && npm run deploy:base-sepolia",
-    "install:all": "npm install && cd contracts && npm install",
-    "update:all": "npm update && cd contracts && npm update",
+    "install:all": "npm ci",
+    "update:all": "npm update",
     "clean": "rm -rf frontend/node_modules contracts/node_modules node_modules"
   },
   "keywords": [
@@ -32,5 +32,20 @@
     "smart-contracts",
     "web3",
     "art-experiment"
-  ]
+  ],
+  "overrides": {
+    "solc": {
+      "tmp": "0.2.7"
+    },
+    "ethjs-unit": {
+      "bn.js": "4.12.5"
+    },
+    "number-to-bn": {
+      "bn.js": "4.12.5"
+    },
+    "mocha": {
+      "serialize-javascript": "7.1.6"
+    },
+    "ws@8": "^8.23.4"
+  }
 }
